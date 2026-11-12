@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="웹디자인 · 영상편집 포트폴리오" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo" id="logo"></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow" id="role"></p>
+      <h1 id="intro"></h1>
+      <div class="reel" id="reel"></div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <div class="filters" role="tablist">
+          <button class="active" data-filter="all">전체</button>
+          <button data-filter="web">웹</button>
+          <button data-filter="video">영상</button>
+          <button data-filter="both">웹 + 영상</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <div class="about-body">
+        <div id="about-text"></div>
+        <div>
+          <h3>Tools</h3>
+          <ul class="chips" id="tools"></ul>
+          <h3>Career</h3>
+          <ul class="career" id="career"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>함께 작업해요</h2>
+      <a class="mail" id="mail"></a>
+      <div class="socials" id="socials"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span id="copy"></span></footer>
+
+  <dialog id="modal">
+    <button class="close" aria-label="닫기">✕</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
