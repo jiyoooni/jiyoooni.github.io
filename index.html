@@ -3,58 +3,119 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio</title>
-  <meta name="description" content="웹디자인 · 영상편집 포트폴리오" />
+  <title>김지연 — Web Designer × Video Editor</title>
+  <meta name="description" content="웹디자인과 영상편집을 함께 하는 김지연의 포트폴리오" />
+  <meta property="og:title" content="김지연 — Web Designer × Video Editor" />
+  <meta property="og:description" content="화면을 설계하고, 장면을 편집합니다." />
+  <meta property="og:image" content="assets/video/yt--BotL9wWALc.jpg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="nav">
-    <a href="#top" class="logo" id="logo"></a>
+    <a href="#top" class="logo"><span class="rec"></span><span id="logo"></span></a>
     <nav>
-      <a href="#work">Work</a>
+      <a href="#video">Video</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#web">Web</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
     </nav>
+    <span class="tc" id="tc">00:00:00:00</span>
   </header>
 
   <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow" id="role"></p>
-      <h1 id="intro"></h1>
-      <div class="reel" id="reel"></div>
-    </section>
+      <p class="eyebrow mono" id="role"></p>
+      <h1 id="headline"></h1>
+      <p class="lead" id="intro"></p>
+      <div class="stats" id="stats"></div>
 
-    <section id="work" class="section">
-      <div class="section-head">
-        <h2>Selected Work</h2>
-        <div class="filters" role="tablist">
-          <button class="active" data-filter="all">전체</button>
-          <button data-filter="web">웹</button>
-          <button data-filter="video">영상</button>
-          <button data-filter="both">웹 + 영상</button>
-        </div>
+      <!-- 편집 타임라인 -->
+      <div class="timeline" aria-hidden="true">
+        <div class="ruler mono" id="ruler"></div>
+        <div class="track"><span class="tl-label mono">V2</span><div class="clips" id="trackV2"></div></div>
+        <div class="track"><span class="tl-label mono">V1</span><div class="clips" id="trackV1"></div></div>
+        <div class="track audio"><span class="tl-label mono">A1</span><div class="clips"><div class="wave" id="wave"></div></div></div>
+        <div class="playhead" id="playhead"></div>
       </div>
-      <div class="grid" id="grid"></div>
     </section>
 
+    <!-- LONGFORM -->
+    <section id="video" class="section">
+      <div class="sec-head">
+        <span class="track-tag mono">V1 · LONG-FORM</span>
+        <h2>유튜브 롱폼 편집</h2>
+        <p>시청 지속을 만드는 컷 편집, 자막, 썸네일까지.</p>
+      </div>
+      <div class="longform" id="longform"></div>
+    </section>
+
+    <!-- SHORTS -->
+    <section id="shorts" class="section">
+      <div class="sec-head">
+        <span class="track-tag mono">V2 · SHORT-FORM</span>
+        <h2>숏폼 · 릴스</h2>
+        <p>첫 1초에 멈추게 만드는 훅과 자막 디자인.</p>
+      </div>
+      <div class="shorts" id="shortsGrid"></div>
+    </section>
+
+    <!-- WEB : LANDING -->
+    <section id="web" class="section">
+      <div class="sec-head">
+        <span class="track-tag mono web">W1 · LANDING PAGE</span>
+        <h2 id="landingTitle"></h2>
+        <p id="landingDesc"></p>
+        <p class="meta mono" id="landingMeta"></p>
+      </div>
+      <div class="phones" id="phones"></div>
+    </section>
+
+    <!-- WEB : BRAND SITES -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="track-tag mono web">W2 · BRAND WEBSITE</span>
+        <h2>브랜드 웹사이트</h2>
+        <p>쇼핑몰부터 다국어 사이트까지, 기획·디자인·퍼블리싱.</p>
+      </div>
+      <div class="sites" id="sites"></div>
+    </section>
+
+    <!-- CHANNELS -->
+    <section class="section">
+      <div class="sec-head">
+        <span class="track-tag mono">A1 · CONTENT</span>
+        <h2>직접 운영하는 채널</h2>
+        <p>기획, 촬영, 편집, 썸네일까지 혼자 만드는 콘텐츠.</p>
+      </div>
+      <div class="channels" id="channels"></div>
+    </section>
+
+    <!-- ABOUT -->
     <section id="about" class="section about">
-      <h2>About</h2>
-      <div class="about-body">
-        <div id="about-text"></div>
+      <div class="sec-head">
+        <span class="track-tag mono">ABOUT</span>
+        <h2>웹은 누르게, 영상은 끝까지 보게.</h2>
+      </div>
+      <div class="about-grid">
+        <div id="aboutText" class="about-text"></div>
         <div>
-          <h3>Tools</h3>
-          <ul class="chips" id="tools"></ul>
-          <h3>Career</h3>
+          <div id="skills"></div>
+          <h3 class="mono small">CAREER</h3>
           <ul class="career" id="career"></ul>
         </div>
       </div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <h2>함께 작업해요</h2>
+      <p class="mono small">END OF SEQUENCE</p>
+      <h2>다음 장면을 함께 만들어요.</h2>
       <a class="mail" id="mail"></a>
-      <div class="socials" id="socials"></div>
+      <div class="links" id="links"></div>
     </section>
   </main>
 
