@@ -1,12 +1,25 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// ---------- 지원 분야별 순서 (?for=web) ----------
+const viewKey = new URLSearchParams(location.search).get("for");
+const view = Object.hasOwn(VIEWS, viewKey || "") ? VIEWS[viewKey] : null;
+if (view) {
+  const about = $("#about"), nav = $(".nav nav"), navAbout = nav.querySelector('[href="#about"]');
+  view.sections.forEach((id) => {
+    about.before(document.getElementById(id));
+    const link = nav.querySelector(`[href="#${id}"]`);
+    if (link) navAbout.before(link);
+  });
+}
+const stats = view ? view.stats.map((i) => STATS[i]) : STATS;
+
 // ---------- 기본 정보 ----------
 $("#logo").textContent = SITE.handle;
 $("#role").textContent = SITE.role;
 $("#headline").innerHTML = `<span class="l1">${esc(SITE.headline[0])}</span><br><span class="l2">${esc(SITE.headline[1])}</span><span class="cut"></span>`;
 $("#intro").textContent = SITE.intro;
-$("#stats").innerHTML = STATS.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("#stats").innerHTML = stats.map((s) => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
 $("#copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.`;
 
 // ---------- 타임라인 ----------
@@ -116,6 +129,48 @@ $("#sites").innerHTML = WEBSITES.map((w, i) => `
     <div class="site-meta"><div><h3>${esc(w.title)}</h3><p>${w.tags.map(esc).join(" · ")}</p></div><span class="yr mono">${esc(w.year)}</span></div>
   </button>`).join("");
 
+// ---------- 콘텐츠 디자인 ----------
+$("#designs").innerHTML = DESIGNS.map((d, i) => `
+  <button class="dcard" data-kind="design" data-i="${i}" data-cat="${esc(d.cat)}">
+    <div class="dthumb"><img src="${esc(d.thumb || d.img)}" alt="${esc(d.title)}" loading="lazy" /></div>
+    <h3>${esc(d.title)}</h3><p>${esc(DESIGN_CATS[d.cat] || "")}</p>
+  </button>`).join("");
+$("#designFilters").innerHTML = [["all", "전체"], ...Object.entries(DESIGN_CATS)].map(([k, label]) =>
+  `<button data-filter="${k}" aria-pressed="${k === "all"}">${esc(label)} <em>${k === "all" ? DESIGNS.length : DESIGNS.filter((d) => d.cat === k).length}</em></button>`).join("");
+$("#designFilters").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-filter]");
+  if (!b) return;
+  document.querySelectorAll("#designFilters button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".dcard").forEach((c) => { c.hidden = b.dataset.filter !== "all" && c.dataset.cat !== b.dataset.filter; });
+  designOpen = false;
+  layoutDesigns();
+});
+
+// 처음엔 6개까지만 보이고 마지막 줄은 흐려집니다. 더보기를 누르면 모두 펼쳐집니다.
+const DESIGN_PREVIEW = 6;
+let designOpen = false;
+function layoutDesigns() {
+  const grid = $("#designs"), btn = $("#designMore");
+  const shown = [...grid.children].filter((c) => !c.hidden);
+  const needed = shown.length > DESIGN_PREVIEW;
+  const fold = needed && !designOpen;
+  shown.forEach((c, i) => { c.inert = fold && i >= DESIGN_PREVIEW; });
+  const last = shown[DESIGN_PREVIEW - 1];
+  grid.style.maxHeight = fold ? `${last.offsetTop + last.offsetWidth * 0.75}px` : "";
+  grid.classList.toggle("folded", fold);
+  btn.parentElement.hidden = !needed;
+  btn.setAttribute("aria-expanded", designOpen);
+  btn.textContent = designOpen ? "접기 ↑" : `더보기 +${shown.length - DESIGN_PREVIEW}`;
+  onScroll();
+}
+$("#designMore").addEventListener("click", () => {
+  designOpen = !designOpen;
+  layoutDesigns();
+  if (!designOpen) $("#design").scrollIntoView();
+});
+addEventListener("resize", layoutDesigns);
+layoutDesigns();
+
 // ---------- 채널 ----------
 $("#channels").innerHTML = CHANNELS.map((c) => `
   <a class="channel" href="${esc(c.url)}" target="_blank" rel="noopener">
@@ -168,6 +223,9 @@ document.addEventListener("click", (e) => {
     else if (s.platform === "youtube") media = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="${esc(s.title)}"></iframe>`;
     else media = `<img src="${esc(s.thumb)}" alt="" />`;
     openModal(`<div class="m-media">${media}</div><div class="m-body"><h2>${esc(s.title)}</h2><p>${esc(s.client || "")}${s.views ? " · 조회수 " + esc(s.views) : ""}</p></div>`, cls);
+  } else if (kind === "design") {
+    const d = DESIGNS[i];
+    openModal(`<div class="m-media"><img src="${esc(d.img)}" alt="${esc(d.title)}" /></div><div class="m-body"><h2>${esc(d.title)}</h2><p>${esc(DESIGN_CATS[d.cat] || "")}</p></div>`, "design");
   } else if (kind === "site") {
     const w = WEBSITES[i];
     openModal(`

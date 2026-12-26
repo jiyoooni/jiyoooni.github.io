@@ -23,7 +23,7 @@ const SITE = {
 // 첫 화면 숫자 하이라이트
 const STATS = [
   { value: "20.7만", label: "유튜브 롱폼 최고 조회수" },
-  { value: "14만", label: "인스타 릴스 최고 조회수" },
+  { value: "18.9만", label: "인스타 릴스 최고 조회수" },
   { value: "16.5만", label: "블로그 누적 방문자" },
   { value: "13+", label: "웹사이트 · 랜딩페이지" },
 ];
@@ -79,6 +79,24 @@ const LONGFORM = [
 //   thumb을 비워두면 영상 첫 장면이 썸네일이 됩니다.
 const SHORTS = [
   {
+    title: "관계 중 방귀 소리, 혹시 질이 늘어난 걸까요?",
+    client: "닥터윰 · 여성건강",
+    views: "23.8만",
+    platform: "youtube",
+    id: "O0gHGrqJ6Kc",
+    thumb: "assets/shorts/yt-O0gHGrqJ6Kc.jpg",
+    video: "",
+  },
+  {
+    title: "임신 중 성관계 5가지 팩트체크",
+    client: "닥터윰 · 여성건강",
+    views: "18.9만",
+    platform: "instagram",
+    id: "DhWOhaaBTTz",
+    thumb: "assets/shorts/ig-DhWOhaaBTTz.jpg",
+    video: "",
+  },
+  {
     title: "관계 안 하면 다시 좁아질까?",
     client: "닥터윰 · 여성건강",
     views: "14만",
@@ -116,7 +134,7 @@ const SHORTS = [
 
 // ---------------- WEB : 분양 랜딩페이지 ----------------
 const LANDINGS = {
-  title: "퍼스트파인드 분양 랜딩페이지",
+  title: "분양 랜딩페이지",
   url: "https://firstfind.kr/",
   year: "2026",
   role: "기획 · UI 디자인 · 퍼블리싱",
@@ -189,6 +207,43 @@ const WEBSITES = [
     desc: "음원 사이트를 벤치마킹해 개선점을 찾고, 기획·프로토타입·시안으로 개발팀과 협업해 반응형 웹 UI 디자인과 퍼블리싱을 맡았습니다.",
     link: "https://watvnewsong.org/home.wmc",
   },
+];
+
+// ---------------- 지원 분야별 섹션 순서 ----------------
+// 주소 뒤에 ?for=web 을 붙이면 웹디자인 작업이 먼저 나옵니다. (기본 주소는 영상 먼저)
+//   sections: 섹션 순서 / stats: 첫 화면 숫자 순서 (STATS의 몇 번째인지, 0부터)
+const VIEWS = {
+  web: { sections: ["web", "landing", "design", "video", "shorts", "channel"], stats: [3, 0, 1, 2] },
+};
+
+// ---------------- 콘텐츠 디자인 ----------------
+// cat: event(이벤트·배너) / detail(상세페이지) / print(인쇄물) / illust(일러스트)
+const DESIGN_CATS = { event: "이벤트 · 배너", detail: "상세페이지", print: "인쇄물", illust: "일러스트" };
+const DESIGNS = [
+  { title: "케이브랜즈몰 그랜드 오픈 기획전", cat: "event", img: "assets/design/kbrands-open.jpg", thumb: "assets/design/kbrands-open-thumb.jpg" },
+  { title: "브랜드 연합전", cat: "event", img: "assets/design/brand-sale.jpg", thumb: "assets/design/brand-sale-thumb.jpg" },
+  { title: "추석 빅세일", cat: "event", img: "assets/design/chuseok-sale.jpg", thumb: "assets/design/chuseok-sale-thumb.jpg" },
+  { title: "TOP · PANTS 1+1", cat: "event", img: "assets/design/top-pants.jpg", thumb: "assets/design/top-pants-thumb.jpg" },
+  { title: "Summer 감사제 SALE", cat: "event", img: "assets/design/summer-sale.jpg", thumb: "assets/design/summer-sale-thumb.jpg" },
+  { title: "Flash Sale", cat: "event", img: "assets/design/flash-sale.jpg", thumb: "assets/design/flash-sale-thumb.jpg" },
+  { title: "첫구매 웰컴 쿠폰", cat: "event", img: "assets/design/welcome-coupon.jpg", thumb: "assets/design/welcome-coupon-thumb.jpg" },
+  { title: "플친맺고 쿠폰받자", cat: "event", img: "assets/design/kakao-coupon.jpg", thumb: "assets/design/kakao-coupon-thumb.jpg" },
+  { title: "베니토 × 롯데카드 제휴 이벤트", cat: "event", img: "assets/design/lottecard.jpg", thumb: "assets/design/lottecard-thumb.jpg" },
+  { title: "디아도라 브랜드 소개", cat: "detail", img: "assets/design/diadora.jpg", thumb: "assets/design/diadora-thumb.jpg" },
+  { title: "MARCHEN 룩북", cat: "detail", img: "assets/design/marchen.jpg", thumb: "assets/design/marchen-thumb.jpg" },
+  { title: "DUCK 기능성 패션 마스크", cat: "detail", img: "assets/design/duck-mask.jpg", thumb: "assets/design/duck-mask-thumb.jpg" },
+  { title: "플라하반 오트밀", cat: "detail", img: "assets/design/flahavans-oat.jpg", thumb: "assets/design/flahavans-oat-thumb.jpg" },
+  { title: "Pitchfix 골프 디봇툴", cat: "detail", img: "assets/design/pitchfix.jpg", thumb: "assets/design/pitchfix-thumb.jpg" },
+  { title: "WaterWipes 물티슈", cat: "detail", img: "assets/design/waterwipes.jpg", thumb: "assets/design/waterwipes-thumb.jpg" },
+  { title: "뉴욕베이글&키친 배너", cat: "print", img: "assets/design/bagel.jpg", thumb: "assets/design/bagel-thumb.jpg" },
+  { title: "플라하반 리플렛", cat: "print", img: "assets/design/flahavans-leaflet.jpg", thumb: "assets/design/flahavans-leaflet-thumb.jpg" },
+  { title: "The Scullery 리플렛", cat: "print", img: "assets/design/scullery-leaflet.jpg", thumb: "assets/design/scullery-leaflet-thumb.jpg" },
+  { title: "The Scullery 제품 라벨", cat: "print", img: "assets/design/scullery-label.jpg", thumb: "assets/design/scullery-label-thumb.jpg" },
+  { title: "Taste of Irish Food 에코백", cat: "print", img: "assets/design/irish-ecobag.jpg", thumb: "assets/design/irish-ecobag-thumb.jpg" },
+  { title: "긴급재난지원금 안내 포스터", cat: "print", img: "assets/design/relief-poster.jpg", thumb: "assets/design/relief-poster-thumb.jpg" },
+  { title: "찜질방 캐릭터", cat: "illust", img: "assets/design/sauna.jpg", thumb: "assets/design/sauna-thumb.jpg" },
+  { title: "호랑이", cat: "illust", img: "assets/design/tiger.jpg", thumb: "assets/design/tiger-thumb.jpg" },
+  { title: "장미와 소녀", cat: "illust", img: "assets/design/rose-girl.jpg", thumb: "assets/design/rose-girl-thumb.jpg" },
 ];
 
 // ---------------- 콘텐츠 채널 ----------------
